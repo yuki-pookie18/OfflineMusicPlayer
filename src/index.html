@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MusicPlayer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="titlebar">
+      <div class="tb-path">
+        <span>~</span><span class="sep">/</span><span>MusicPlayer</span><span class="sep">/</span><span class="cur">offline-library</span>
+      </div>
+      <div class="tb-right">
+        <span class="tb-stat">tracks <span id="titleTrackCount">0</span></span>
+        <span class="tb-stat">mode <span id="titleMode">library</span></span>
+        <span class="tb-clock" id="clock">00:00:00</span>
+      </div>
+      <div class="window-controls">
+        <button class="window-control minimize" id="minimizeWindowButton" type="button" aria-label="Minimize"></button>
+        <button class="window-control maximize" id="maximizeWindowButton" type="button" aria-label="Maximize"></button>
+        <button class="window-control close" id="closeWindowButton" type="button" aria-label="Close"></button>
+      </div>
+    </div>
+
+    <div class="app">
+      <aside class="pane pane-lib">
+        <div class="pane-head">
+          <span class="pane-head-label">Library</span>
+          <div class="pane-head-line"></div>
+          <span class="pane-head-count" id="libraryCount">0 tracks</span>
+        </div>
+
+        <div class="lib-toolbar">
+          <button class="term-btn" id="addMusicButton" type="button">Add MP3</button>
+          <button class="term-btn" id="createPlaylistButton" type="button">New List</button>
+        </div>
+
+        <div class="new-playlist" id="newPlaylistForm" hidden>
+          <input id="playlistNameInput" type="text" placeholder="Playlist name" maxlength="32" />
+          <button id="savePlaylistButton" type="button">Save</button>
+        </div>
+
+        <div class="search-line">
+          <span>Find</span>
+          <input id="searchInput" type="search" placeholder="Search tracks..." autocomplete="off" />
+        </div>
+
+        <div class="lib-body">
+          <div class="lib-section-label">Playlists</div>
+          <div class="playlist-list" id="playlistList"></div>
+          <div class="lib-divider"></div>
+          <div class="lib-section-label">Local Files</div>
+          <div class="file-tree" id="trackList"></div>
+        </div>
+      </aside>
+
+      <main class="pane pane-main">
+        <div class="pane-head">
+          <span class="pane-head-label">Now Playing</span>
+          <div class="pane-head-line"></div>
+          <span class="pane-head-count" id="formatLabel">[mp3 - local]</span>
+        </div>
+
+        <section class="now-playing" aria-label="Now playing">
+          <div class="vinyl-wrap paused" id="vinylWrap">
+            <button class="vinyl-outer-box" id="artBox" type="button" title="Choose album art">
+              <div class="vinyl" id="vinylDisc" aria-hidden="true">
+                <div class="ring ring-1"></div>
+                <div class="ring ring-2"></div>
+                <div class="ring ring-3"></div>
+                <div class="vinyl-groove groove-a"></div>
+                <div class="vinyl-groove groove-b"></div>
+                <div class="vinyl-groove groove-c"></div>
+                <div class="vinyl-label">
+                  <span class="vinyl-label-text" id="vinylLabel">MUSIC</span>
+                </div>
+                <div class="vinyl-spindle"></div>
+              </div>
+              <img class="art-img" id="coverImage" alt="" hidden />
+            </button>
+            <div class="art-hint">Click or drop image to set album art</div>
+          </div>
+
+          <div class="track-details">
+            <div class="td-status">
+              <div class="td-playing-badge" id="statusBadge">IDLE</div>
+              <span class="td-index" id="trackIndex">00 / 00</span>
+              <span class="td-format" id="trackFormat">mp3 - offline</span>
+            </div>
+
+            <div class="td-title" id="trackTitle">Add local MP3s</div>
+            <div class="td-artist" id="trackArtist">~/Music</div>
+            <div class="td-album" id="trackAlbum">Ready for local music<span class="cursor"></span></div>
+
+            <div class="spectrum" id="spectrum"></div>
+
+            <div class="progress-row">
+              <span class="prog-time"><span class="cur" id="currentTime">0:00</span></span>
+              <div class="progress-track" id="progressTrack">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <span class="prog-time" id="duration">0:00</span>
+            </div>
+
+            <div class="block-bar" id="blockBar"></div>
+
+            <div class="td-actions">
+              <button class="act-btn" id="assignCoverButton" type="button">Set Art</button>
+              <button class="act-btn" id="removeCoverButton" type="button">Remove Art</button>
+              <button class="act-btn" id="addToPlaylistButton" type="button">Add to List</button>
+              <button class="act-btn" id="showAllButton" type="button">All Tracks</button>
+              <button class="act-btn" id="infoButton" type="button">File Info</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="pane pane-queue">
+        <div class="queue-tabs">
+          <button class="q-tab active" id="queueTabButton" type="button">Queue</button>
+          <button class="q-tab" id="playlistsTabButton" type="button">Playlists</button>
+        </div>
+        <div class="queue-body" id="queueBody"></div>
+      </aside>
+    </div>
+
+    <footer class="statusbar">
+      <button class="sb-ctrl" id="shuffleButton" type="button">shuf:<span id="shuffleLabel">off</span></button>
+      <span class="sb-sep">|</span>
+      <button class="sb-ctrl" id="previousButton" type="button">prev</button>
+      <button class="sb-play" id="playButton" type="button">
+        <span id="playIcon">&gt;</span><span id="playLabel">PLAY</span>
+      </button>
+      <button class="sb-ctrl" id="nextButton" type="button">next</button>
+      <span class="sb-sep">|</span>
+      <button class="sb-ctrl" id="repeatButton" type="button">rep:<span id="repeatLabel">off</span></button>
+
+      <div class="sb-progress-area">
+        <span class="sb-time"><span class="cur" id="barCurrentTime">0:00</span></span>
+        <div class="sb-track" id="barProgressTrack">
+          <div class="sb-fill" id="barProgressFill"></div>
+        </div>
+        <span class="sb-time" id="barDuration">0:00</span>
+      </div>
+
+      <span class="sb-sep">|</span>
+      <div class="mode-indicator">
+        q:<span id="queueLabel">library</span>
+      </div>
+      <span class="sb-sep">|</span>
+      <div class="sb-right">
+        <span class="sb-vol-label">vol</span>
+        <input class="vol-slider" id="volumeSlider" type="range" min="0" max="100" value="82" />
+        <span class="sb-vol-pct" id="volumePercent">82%</span>
+      </div>
+      <span class="sb-sep">|</span>
+      <button class="sb-sleep" id="sleepButton" type="button">sleep</button>
+    </footer>
+
+    <dialog id="playlistDialog" class="modal">
+      <form method="dialog">
+        <div class="modal-titlebar">-- Add To Playlist ----------------</div>
+        <div class="modal-body">
+          <div class="modal-sub">Choose a playlist for the selected track.</div>
+          <div class="playlist-choices" id="playlistChoices"></div>
+          <div class="modal-footer">
+            <button class="modal-cancel" value="cancel" type="submit">cancel</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="sleepDialog" class="modal">
+      <form method="dialog">
+        <div class="modal-titlebar">-- Sleep Timer --------------------</div>
+        <div class="modal-body">
+          <div class="modal-sub">Choose when playback should pause.</div>
+          <div class="timer-grid">
+            <button class="t-opt" data-minutes="15" type="button">15 min<span class="t-label">Short wind-down</span></button>
+            <button class="t-opt" data-minutes="30" type="button">30 min<span class="t-label">Half-hour timer</span></button>
+            <button class="t-opt" data-minutes="45" type="button">45 min<span class="t-label">Long session</span></button>
+            <button class="t-opt" data-minutes="60" type="button">60 min<span class="t-label">Full hour</span></button>
+            <button class="t-opt" data-minutes="0" type="button">End of song<span class="t-label">After current track</span></button>
+            <button class="t-opt" data-minutes="-1" type="button">Clear timer<span class="t-label">Turn timer off</span></button>
+          </div>
+          <div class="modal-footer">
+            <button class="modal-btn" id="confirmSleepButton" value="default" type="submit">[ SET TIMER ]</button>
+            <button class="modal-cancel" value="cancel" type="submit">cancel</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <audio id="audioPlayer"></audio>
+    <script src="./app.js"></script>
+  </body>
+</html>

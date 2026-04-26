@@ -1,0 +1,22 @@
+{
+  "name": "musicplayer",
+  "version": "1.0.0",
+  "description": "A terminal-styled offline MP3 music player with playlists, sleep timer, shuffle, repeat, and local album art.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron ."
+  },
+  "keywords": [
+    "electron",
+    "music",
+    "mp3",
+    "offline",
+    "player"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^41.3.0"
+  }
+}
